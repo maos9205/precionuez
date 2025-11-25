@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Calculadora Nuez Pecana - Agropecuaria Toscana</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #1a1a1a;
+      --text-secondary: #666;
+      --text-label: #4e3b1f;
+      --accent-main: #6b8e23;
+      --accent-hover: #567019;
+      --accent-secondary: #c7a17a;
+      --card-border: #8b4513;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    body.dark {
+      --bg: #0f1419;
+      --card-bg: #1a2332;
+      --text-main: #e5e7eb;
+      --text-secondary: #9ca3af;
+      --text-label: #fbbf24;
+      --accent-main: #84cc16;
+      --accent-hover: #a3e635;
+      --accent-secondary: #fb923c;
+      --card-border: #f59e0b;
+      --shadow: rgba(0,0,0,0.3);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 0 80px 0;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-hover));
+      padding: 32px 20px 24px;
+      color: white;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header h2 {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.95;
+      font-weight: 400;
+    }
+
+    .toggle-dark {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 1.3rem;
+      padding: 8px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-dark:active {
+      transform: scale(0.95);
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-label);
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-label);
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      background: var(--bg);
+      color: var(--text-main);
+      transition: all 0.3s ease;
+      -webkit-appearance: none;
+    }
+
+    body.dark input {
+      border-color: #374151;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-main);
+      box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.1);
+    }
+
+    .btn {
+      padding: 14px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-main);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: white;
+      padding: 14px 16px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-main);
+      color: var(--accent-main);
+      flex: 1;
+    }
+
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      min-height: auto;
+    }
+
+    .resultado {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-hover));
+      color: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .resultado-item {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .resultado-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .resultado-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .resultado-valor {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .resultado-secundario {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .success-msg {
+      color: var(--success);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .formula {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .historial {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .historial-item {
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .historial-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+
+    .historial-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .historial-fecha {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+    }
+
+    .icon {
+      font-size: 1.2rem;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .app {
+        padding: 20px;
+      }
+    }
+
+    /* iOS specific */
+    @supports (-webkit-touch-callout: none) {
+      input {
+        font-size: 16px; /* Previene zoom en iOS */
+      }
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <button class="toggle-dark no-print" id="btnDark">🌙</button>
+      <h1>🌰 Agropecuaria Toscana</h1>
+      <h2>Calculadora de Nuez Pecana</h2>
+    </header>
+
+    <div class="content">
+      <!-- DATOS PRINCIPALES -->
+      <div class="card">
+        <div class="card-title">📊 Datos de Cálculo</div>
+        
+        <div class="input-group">
+          <label for="rendimiento">Rendimiento (%)</label>
+          <input id="rendimiento" type="number" inputmode="decimal" step="0.01" placeholder="Ej. 59.00" />
+          <div id="errorRendimiento" class="error"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="punto">Punto (USD/lb)</label>
+          <input id="punto" type="number" inputmode="decimal" step="0.01" placeholder="Ej. 4.20" />
+          <div id="errorPunto" class="error"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="tipoCambio">Tipo de cambio (USD → MXN)</label>
+          <div class="input-wrapper">
+            <input id="tipoCambio" type="number" inputmode="decimal" step="0.0001" placeholder="Ej. 18.35" />
+            <button class="btn btn-secondary btn-small no-print" id="btnActualizarTC">💱</button>
+          </div>
+          <div id="errorTC" class="error"></div>
+          <div id="successTC" class="success-msg"></div>
+        </div>
+      </div>
+
+      <!-- RESULTADOS PRECIO BASE -->
+      <div id="resultadoContainer"></div>
+
+      <!-- VOLUMEN -->
+      <div class="card">
+        <div class="card-title">📦 Volumen de Venta (Opcional)</div>
+        
+        <div class="input-group">
+          <label for="volumen">Volumen en kilogramos</label>
+          <input id="volumen" type="number" inputmode="decimal" step="0.01" placeholder="Ej. 25000" />
+        </div>
+      </div>
+
+      <!-- RESULTADO VOLUMEN -->
+      <div id="resultadoVolumenContainer"></div>
+
+      <!-- ACCIONES -->
+      <div class="card no-print">
+        <div class="btn-group">
+          <button class="btn btn-outline" id="btnCopiar">📋 Copiar</button>
+          <button class="btn btn-outline" id="btnShare">💬 WhatsApp</button>
+        </div>
+        <button class="btn btn-primary" id="btnPDF" style="margin-top: 8px;">🖨️ Imprimir / PDF</button>
+      </div>
+
+      <!-- HISTORIAL -->
+      <div class="card no-print">
+        <div class="card-title">
+          📜 Historial Reciente
+          <button class="btn btn-outline btn-small" id="btnLimpiarHistorial" style="margin-left: auto;">Limpiar</button>
+        </div>
+        <div id="historial" class="historial"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const KG_TO_LB = 2.20462;
+  const MAX_HISTORIAL = 5;
+
+  // Elementos
+  const inputs = {
+    rendimiento: document.getElementById("rendimiento"),
+    punto: document.getElementById("punto"),
+    tipoCambio: document.getElementById("tipoCambio"),
+    volumen: document.getElementById("volumen")
+  };
+
+  const errors = {
+    rendimiento: document.getElementById("errorRendimiento"),
+    punto: document.getElementById("errorPunto"),
+    tc: document.getElementById("errorTC")
+  };
+
+  const successTC = document.getElementById("successTC");
+  const resultadoContainer = document.getElementById("resultadoContainer");
+  const resultadoVolumenContainer = document.getElementById("resultadoVolumenContainer");
+  const historialDiv = document.getElementById("historial");
+  
+  const btnActualizarTC = document.getElementById("btnActualizarTC");
+  const btnDark = document.getElementById("btnDark");
+  const btnShare = document.getElementById("btnShare");
+  const btnPDF = document.getElementById("btnPDF");
+  const btnCopiar = document.getElementById("btnCopiar");
+  const btnLimpiarHistorial = document.getElementById("btnLimpiarHistorial");
+
+  // Estado
+  let ultimoCalculo = null;
+  let historial = JSON.parse(localStorage.getItem("historialNuez") || "[]");
+
+  // Funciones de utilidad
+  function moneda(num, currency) {
+    return num.toLocaleString("es-MX", {
+      style: "currency",
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+  }
+
+  function validarCampo(campo, valor, min = 0) {
+    if (isNaN(valor) || valor === "") {
+      errors[campo].innerHTML = "⚠️ Requerido";
+      return false;
+    }
+    if (valor <= min) {
+      errors[campo].innerHTML = `⚠️ Debe ser mayor a ${min}`;
+      return false;
+    }
+    errors[campo].innerHTML = "";
+    return true;
+  }
+
+  function calcularPrecio() {
+    const rendimiento = parseFloat(inputs.rendimiento.value);
+    const punto = parseFloat(inputs.punto.value);
+    const tc = parseFloat(inputs.tipoCambio.value);
+
+    const valido = validarCampo("rendimiento", rendimiento) &
+                   validarCampo("punto", punto) &
+                   validarCampo("tc", tc);
+
+    if (!valido) {
+      resultadoContainer.innerHTML = "";
+      resultadoVolumenContainer.innerHTML = "";
+      return null;
+    }
+
+    const r = rendimiento / 100;
+    const kgMXN = r * punto * tc * KG_TO_LB;
+    const kgUSD = r * punto * KG_TO_LB;
+
+    ultimoCalculo = {
+      rendimiento,
+      punto,
+      tc,
+      kgMXN,
+      kgUSD,
+      tonMXN: kgMXN * 1000,
+      tonUSD: kgUSD * 1000,
+      fecha: new Date().toISOString()
+    };
+
+    mostrarResultados();
+    calcularVolumen();
+    guardarEnHistorial();
+
+    return ultimoCalculo;
+  }
+
+  function mostrarResultados() {
+    if (!ultimoCalculo) return;
+
+    const d = ultimoCalculo;
+    resultadoContainer.innerHTML = `
+      <div class="resultado fade-in">
+        <div class="resultado-item">
+          <div class="resultado-label">💰 Precio por Kilogramo</div>
+          <div class="resultado-valor">${moneda(d.kgMXN, "MXN")}</div>
+          <div class="resultado-secundario">${moneda(d.kgUSD, "USD")}</div>
+        </div>
+        
+        <div class="resultado-item">
+          <div class="resultado-label">🏗️ Precio por Tonelada</div>
+          <div class="resultado-valor">${moneda(d.tonMXN, "MXN")}</div>
+          <div class="resultado-secundario">${moneda(d.tonUSD, "USD")}</div>
+        </div>
+
+        <div class="formula">
+          📐 Fórmula: (${d.rendimiento}% ÷ 100) × ${d.punto} USD/lb × ${d.tc} TC × 2.20462
+        </div>
+      </div>
+    `;
+  }
+
+  function calcularVolumen() {
+    if (!ultimoCalculo) return;
+
+    const vol = parseFloat(inputs.volumen.value);
+
+    if (isNaN(vol) || vol <= 0) {
+      resultadoVolumenContainer.innerHTML = "";
+      return;
+    }
+
+    const totalMXN = ultimoCalculo.kgMXN * vol;
+    const totalUSD = ultimoCalculo.kgUSD * vol;
+
+    resultadoVolumenContainer.innerHTML = `
+      <div class="resultado fade-in">
+        <div class="resultado-item">
+          <div class="resultado-label">📦 Volumen Total</div>
+          <div class="resultado-valor">${vol.toLocaleString("es-MX")} kg</div>
+          <div class="resultado-secundario">${(vol/1000).toFixed(2)} toneladas</div>
+        </div>
+        
+        <div class="resultado-item">
+          <div class="resultado-label">💵 Total a Recibir</div>
+          <div class="resultado-valor">${moneda(totalMXN, "MXN")}</div>
+          <div class="resultado-secundario">${moneda(totalUSD, "USD")}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function actualizarTC() {
+    btnActualizarTC.textContent = "⏳";
+    btnActualizarTC.disabled = true;
+    successTC.innerHTML = "";
+    errors.tc.innerHTML = "";
+
+    try {
+      const r = await fetch("https://api.frankfurter.app/latest?from=USD&to=MXN");
+      const j = await r.json();
+      inputs.tipoCambio.value = j.rates.MXN.toFixed(4);
+      successTC.innerHTML = "✅ Tipo de cambio actualizado";
+      calcularPrecio();
+    } catch {
+      errors.tc.innerHTML = "⚠️ No se pudo actualizar";
+    } finally {
+      btnActualizarTC.textContent = "💱";
+      btnActualizarTC.disabled = false;
+    }
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    btnDark.textContent = dark ? "☀️" : "🌙";
+    localStorage.setItem("darkMode", dark);
+  }
+
+  function compartirWhatsApp() {
+    if (!ultimoCalculo) return;
+
+    const d = ultimoCalculo;
+    const vol = parseFloat(inputs.volumen.value);
+    
+    let txt = 
+      `🌰 *Agropecuaria Toscana - Nuez Pecana*%0A%0A` +
+      `📊 *Datos:*%0A` +
+      `• Rendimiento: ${d.rendimiento}%25%0A` +
+      `• Punto: ${d.punto} USD/lb%0A` +
+      `• TC: ${d.tc} MXN/USD%0A%0A` +
+      `💰 *Precio por kg:*%0A` +
+      `${moneda(d.kgMXN, "MXN")} / ${moneda(d.kgUSD, "USD")}%0A%0A` +
+      `🏗️ *Precio por tonelada:*%0A` +
+      `${moneda(d.tonMXN, "MXN")} / ${moneda(d.tonUSD, "USD")}`;
+
+    if (!isNaN(vol) && vol > 0) {
+      const totalMXN = d.kgMXN * vol;
+      const totalUSD = d.kgUSD * vol;
+      txt += `%0A%0A📦 *Volumen:* ${vol.toLocaleString("es-MX")} kg` +
+        `%0A💵 *Total:* ${moneda(totalMXN, "MXN")} / ${moneda(totalUSD, "USD")}`;
+    }
+
+    window.open(`https://wa.me/?text=${txt}`, "_blank");
+  }
+
+  function copiarResultados() {
+    if (!ultimoCalculo) return;
+
+    const d = ultimoCalculo;
+    const vol = parseFloat(inputs.volumen.value);
+    
+    let txt = 
+      `🌰 Agropecuaria Toscana - Nuez Pecana\n\n` +
+      `📊 Datos:\n` +
+      `• Rendimiento: ${d.rendimiento}%\n` +
+      `• Punto: ${d.punto} USD/lb\n` +
+      `• TC: ${d.tc} MXN/USD\n\n` +
+      `💰 Precio por kg:\n` +
+      `${moneda(d.kgMXN, "MXN")} / ${moneda(d.kgUSD, "USD")}\n\n` +
+      `🏗️ Precio por tonelada:\n` +
+      `${moneda(d.tonMXN, "MXN")} / ${moneda(d.tonUSD, "USD")}`;
+
+    if (!isNaN(vol) && vol > 0) {
+      const totalMXN = d.kgMXN * vol;
+      const totalUSD = d.kgUSD * vol;
+      txt += `\n\n📦 Volumen: ${vol.toLocaleString("es-MX")} kg` +
+        `\n💵 Total: ${moneda(totalMXN, "MXN")} / ${moneda(totalUSD, "USD")}`;
+    }
+
+    navigator.clipboard.writeText(txt).then(() => {
+      const original = btnCopiar.innerHTML;
+      btnCopiar.innerHTML = "✅ Copiado";
+      setTimeout(() => btnCopiar.innerHTML = original, 2000);
+    });
+  }
+
+  function guardarEnHistorial() {
+    if (!ultimoCalculo) return;
+
+    historial.unshift({...ultimoCalculo, volumen: parseFloat(inputs.volumen.value) || null});
+    historial = historial.slice(0, MAX_HISTORIAL);
+    localStorage.setItem("historialNuez", JSON.stringify(historial));
+    mostrarHistorial();
+  }
+
+  function mostrarHistorial() {
+    if (historial.length === 0) {
+      historialDiv.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size: 2rem; margin-bottom: 8px;">📝</div>
+          <div>No hay cálculos recientes</div>
+        </div>
+      `;
+      return;
+    }
+
+    historialDiv.innerHTML = historial.map((item, idx) => {
+      const fecha = new Date(item.fecha).toLocaleString("es-MX", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      
+      return `
+        <div class="historial-item" data-idx="${idx}">
+          <div class="historial-fecha">${fecha}</div>
+          <strong>${item.rendimiento}%</strong> | 
+          ${item.punto} USD/lb | 
+          TC ${item.tc}
+          ${item.volumen ? ` | ${item.volumen.toLocaleString()} kg` : ""}
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".historial-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const item = historial[parseInt(el.dataset.idx)];
+        inputs.rendimiento.value = item.rendimiento;
+        inputs.punto.value = item.punto;
+        inputs.tipoCambio.value = item.tc;
+        inputs.volumen.value = item.volumen || "";
+        calcularPrecio();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function limpiarHistorial() {
+    if (confirm("¿Seguro que deseas limpiar el historial?")) {
+      historial = [];
+      localStorage.setItem("historialNuez", "[]");
+      mostrarHistorial();
+    }
+  }
+
+  function cargarDatos() {
+    inputs.rendimiento.value = localStorage.getItem("rendimiento") || "";
+    inputs.punto.value = localStorage.getItem("punto") || "";
+    inputs.tipoCambio.value = localStorage.getItem("tipoCambio") || "";
+    inputs.volumen.value = localStorage.getItem("volumen") || "";
+
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark");
+      btnDark.textContent = "☀️";
+    }
+  }
+
+  function guardarDatos() {
+    localStorage.setItem("rendimiento", inputs.rendimiento.value);
+    localStorage.setItem("punto", inputs.punto.value);
+    localStorage.setItem("tipoCambio", inputs.tipoCambio.value);
+    localStorage.setItem("volumen", inputs.volumen.value);
+  }
+
+  // Event listeners
+  Object.values(inputs).forEach(input => {
+    input.addEventListener("input", () => {
+      calcularPrecio();
+      guardarDatos();
+    });
+  });
+
+  btnActualizarTC.addEventListener("click", actualizarTC);
+  btnDark.addEventListener("click", toggleDarkMode);
+  btnShare.addEventListener("click", compartirWhatsApp);
+  btnPDF.addEventListener("click", () => window.print());
+  btnCopiar.addEventListener("click", copiarResultados);
+  btnLimpiarHistorial.addEventListener("click", limpiarHistorial);
+
+  // Inicializar
+  cargarDatos();
+  mostrarHistorial();
+  if (inputs.rendimiento.value && inputs.punto.value && inputs.tipoCambio.value) {
+    calcularPrecio();
+  }
+</script>
+
+</body>
+</html>
